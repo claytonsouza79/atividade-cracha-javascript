@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emissão de Crachá — Módulo RH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <span class="eyebrow">Aula de JavaScript · Emissão de crachá para RH</span>
+    <h1>Gerador de Crachás</h1>
+    <p>Preencha os dados do colaborador para gerar um crachá pronto para impressão.</p>
+  </header>
+
+  <main class="layout">
+
+    <!-- ============ FORMULÁRIO ============ -->
+    <section class="panel form-panel" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Dados do colaborador</h2>
+
+      <form id="formulario-cracha">
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" placeholder="Ex: Ana Souza" required>
+        </div>
+
+        <div class="field">
+          <label for="departamento">Departamento</label>
+          <select id="departamento" required>
+            <option value="" disabled selected>Selecione um departamento</option>
+            <option>Tecnologia</option>
+            <option>Pedagogico</option>
+            <option>Recursos Humanos</option>
+            <option>Financeiro</option>
+            <option>Comercial</option>
+            <option>Operações</option>
+            <option>Marketing</option>
+            <option>Portaria</option>
+            <option>Limpeza</option>
+            <option>Segurança</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="funcao">Função / Cargo</label>
+          <input type="text" id="funcao" placeholder="Ex: Analista de Sistemas" required>
+        </div>
+
+        <div class="field">
+          <label for="matricula">Número de matrícula</label>
+          <input type="text" id="matricula" placeholder="Ex: 000482" required>
+        </div>
+
+        <div class="field">
+          <label for="foto">Foto (3x4)</label>
+          <input type="file" id="foto" accept="image/*">
+          <span class="hint">Formatos aceitos: JPG ou PNG. Opcional — sem foto, o crachá usa uma imagem padrão.</span>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="botao-gerar">Gerar crachá</button>
+          <button type="button" id="botao-limpar">Limpar</button>
+        </div>
+      </form>
+
+      <p id="mensagem-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- ============ PRÉ-VISUALIZAÇÃO ============ -->
+    <section class="panel preview-panel" aria-labelledby="titulo-preview">
+      <h2 id="titulo-preview">Pré-visualização</h2>
+
+      <div class="badge-stage">
+        <p class="empty-state" id="estado-vazio">
+          Preencha o formulário e clique em <strong>Gerar crachá</strong> para visualizar aqui.
+        </p>
+
+        <div class="badge" id="cracha" hidden>
+          <div class="badge-hole"></div>
+
+          <div class="badge-top">
+            <span class="badge-org">Vocação Web Design RH Ltda.</span>
+            <span class="badge-tag">Crachá oficial</span>
+          </div>
+
+          <div class="badge-photo-wrap">
+            <img id="foto-cracha" src="" alt="Foto do colaborador">
+          </div>
+
+          <h3 id="nome-cracha" class="badge-nome">—</h3>
+          <p id="funcao-cracha" class="badge-funcao">—</p>
+
+          <div class="badge-divider"></div>
+
+          <dl class="badge-info">
+            <div>
+              <dt>Departamento</dt>
+              <dd id="departamento-cracha">—</dd>
+            </div>
+            <div>
+              <dt>Matrícula</dt>
+              <dd id="matricula-cracha">—</dd>
+            </div>
+          </dl>
+
+          <div class="badge-stripe"></div>
+        </div>
+      </div>
+
+      <button type="button" id="botao-imprimir" class="btn-print" hidden>Imprimir crachá</button>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Aula de DOM — manipulação de formulários, eventos, FileReader e window.print()
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
